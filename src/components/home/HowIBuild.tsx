@@ -44,56 +44,66 @@ const steps = [
 
 export function HowIBuild() {
   return (
-    <section id="how-i-build" className="py-32 container mx-auto px-4 relative overflow-hidden">
-      
-      <Reveal>
-        <div className="mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold font-display mb-6">
-            How I Build & Ship
-          </h2>
-          <p className="text-xl text-zinc-400 max-w-2xl">
-            Leveraging modern systems and AI to move from concept to scale faster than traditional workflows.
-          </p>
+    <section id="how-i-build" className="relative py-32 overflow-hidden">
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
+        <img 
+          src="/nature1.jpg" 
+          alt="Nature Background" 
+          className="w-full h-full object-cover" 
+        />
+      </div>
+
+      <div className="container mx-auto px-4 relative z-10">
+        <Reveal>
+          <div className="mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold font-display mb-6">
+              How I Build & Ship
+            </h2>
+            <p className="text-xl text-white-400 max-w-2xl">
+              Leveraging modern systems and AI to move from concept to scale faster than traditional workflows.
+            </p>
+          </div>
+        </Reveal>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {steps.map((step, index) => (
+            <Reveal key={index} delay={step.delay} variant="fadeUp" className="h-full">
+              <motion.div
+                variants={hoverVariants.card}
+                whileHover="hover"
+                className={cn(
+                  "group relative h-[320px] rounded-3xl p-8 border border-white/10 bg-white/5 backdrop-blur-md overflow-hidden transition-colors duration-500",
+                  step.border
+                )}
+              >
+                <div className={cn(
+                  "absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br",
+                  step.gradient
+                )} />
+                
+                <div className="relative z-10 flex flex-col h-full">
+                  <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 border border-white/5">
+                    {step.icon}
+                  </div>
+                  
+                  <h3 className="text-2xl font-bold font-display mb-4 group-hover:text-white transition-colors">
+                    {step.title}
+                  </h3>
+                  
+                  <p className="text-zinc-400 leading-relaxed group-hover:text-zinc-200 transition-colors">
+                    {step.description}
+                  </p>
+
+                  <div className="mt-auto pt-6 flex items-center gap-2 text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300 -translate-x-4 group-hover:translate-x-0">
+                    <span className="w-8 h-[1px] bg-white/50" />
+                    Phase 0{index + 1}
+                  </div>
+                </div>
+              </motion.div>
+            </Reveal>
+          ))}
         </div>
-      </Reveal>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {steps.map((step, index) => (
-          <Reveal key={index} delay={step.delay} variant="fadeUp" className="h-full">
-            <motion.div
-              variants={hoverVariants.card}
-              whileHover="hover"
-              className={cn(
-                "group relative h-[320px] rounded-3xl p-8 border border-white/10 bg-white/5 backdrop-blur-md overflow-hidden transition-colors duration-500",
-                step.border
-              )}
-            >
-              <div className={cn(
-                "absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br",
-                step.gradient
-              )} />
-              
-              <div className="relative z-10 flex flex-col h-full">
-                <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 border border-white/5">
-                  {step.icon}
-                </div>
-                
-                <h3 className="text-2xl font-bold font-display mb-4 group-hover:text-white transition-colors">
-                  {step.title}
-                </h3>
-                
-                <p className="text-zinc-400 leading-relaxed group-hover:text-zinc-200 transition-colors">
-                  {step.description}
-                </p>
-
-                <div className="mt-auto pt-6 flex items-center gap-2 text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300 -translate-x-4 group-hover:translate-x-0">
-                  <span className="w-8 h-[1px] bg-white/50" />
-                  Phase 0{index + 1}
-                </div>
-              </div>
-            </motion.div>
-          </Reveal>
-        ))}
       </div>
     </section>
   );
