@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion, useInView, useAnimation, Variants, useReducedMotion } from "framer-motion";
+import { motion, useInView, useAnimation, Variants, useReducedMotion, TargetAndTransition } from "framer-motion";
 import { revealVariants, reducedMotionVariants } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -34,9 +34,9 @@ export const Reveal = ({
   const customVariants: Variants = {
     hidden: variants.hidden,
     visible: {
-      ...variants.visible,
+      ...(variants.visible as TargetAndTransition),
       transition: {
-        ...variants.visible.transition,
+        ...(variants.visible as TargetAndTransition)?.transition,
         delay: delay,
         duration: duration,
         staggerChildren: staggerChildren,
