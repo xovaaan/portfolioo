@@ -27,8 +27,8 @@ export default function ResumePage() {
           </div>
           <div className="text-right text-sm leading-relaxed">
             <p>San Francisco, CA</p>
-            <p>hello@example.com</p>
-            <p>github.com/samiulbasir</p>
+            <p>xovan089@gmail.com</p>
+            <p>github.com/xovaaan</p>
           </div>
         </header>
 

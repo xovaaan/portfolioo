@@ -60,8 +60,8 @@ export default function ContactPage() {
               </div>
 
               <div className="flex gap-4">
-                <SocialLink href="https://github.com" icon={<Github size={24} />} />
-                <SocialLink href="https://linkedin.com" icon={<Linkedin size={24} />} />
+                <SocialLink href="https://github.com/xovaaan" icon={<Github size={24} />} />
+                <SocialLink href="https://www.linkedin.com/in/samiul-basir-a29352243/" icon={<Linkedin size={24} />} />
                 <SocialLink href="https://twitter.com" icon={<Twitter size={24} />} />
               </div>
             </div>

@@ -14,9 +14,9 @@ export function Footer() {
           </div>
 
           <div className="flex items-center gap-6">
-            <SocialLink href="https://github.com" icon={<Github size={20} />} />
+            <SocialLink href="https://github.com/xovaaan" icon={<Github size={20} />} />
             <SocialLink href="https://twitter.com" icon={<Twitter size={20} />} />
-            <SocialLink href="https://linkedin.com" icon={<Linkedin size={20} />} />
+            <SocialLink href="https://www.linkedin.com/in/samiul-basir-a29352243/" icon={<Linkedin size={20} />} />
             <SocialLink href="mailto:xovan089@gmail.com" icon={<Mail size={20} />} />
           </div>
         </div>
